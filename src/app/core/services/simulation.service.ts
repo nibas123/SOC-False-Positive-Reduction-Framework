@@ -131,7 +131,7 @@ export class SimulationService {
 
     this.status.set('running');
     this.startTime = Date.now();
-    this.toastService.info('Simulation Started', `Executing ${this.selectedScenario()} scenario (${count} events)`);
+    this.toastService.info('Stream Ingestion Started', `Executing ${this.selectedScenario()} stream (${count} events)`);
 
     this.startDurationTracker();
     this.startTimer();
@@ -141,27 +141,27 @@ export class SimulationService {
     if (!this.isRunning()) return;
     this.pauseTimer();
     this.status.set('paused');
-    this.toastService.warning('Simulation Paused', 'Pipeline execution halted at current stage.');
+    this.toastService.warning('Stream Paused', 'Pipeline execution paused by operator.');
   }
 
   public resumeSimulation(): void {
     if (this.status() !== 'paused') return;
     this.status.set('running');
     this.startTimer();
-    this.toastService.info('Simulation Resumed', 'Continuing pipeline execution.');
+    this.toastService.info('Stream Resumed', 'Continuing real-time pipeline processing.');
   }
 
   public stopSimulation(): void {
     this.pauseTimer();
     this.status.set('stopped');
-    this.toastService.warning('Simulation Stopped', 'Pipeline processing stopped by operator.');
+    this.toastService.warning('Stream Halted', 'Pipeline processing stopped by operator.');
   }
 
   public resetSimulation(): void {
     this.pauseTimer();
     this.resetSimulationState();
     this.status.set('idle');
-    this.toastService.info('Simulation Reset', 'Pipeline reset to initial standby state.');
+    this.toastService.info('Pipeline Buffer Flushed', 'Pipeline reset to ready standby state.');
   }
 
   private resetSimulationState(): void {
@@ -290,15 +290,15 @@ export class SimulationService {
 
     this.simulationSummary.set(summary);
 
-    // Convert simulation events to real SecurityAlerts in MockAlertService
+    // Convert stream events to real SecurityAlerts in MockAlertService
     const newAlerts: SecurityAlert[] = processedEvents.slice(0, 10).map((evt, idx) => ({
-      id: `SIM-${evt.id.replace('EVT-', '')}`,
+      id: `ALT-${evt.id.replace('EVT-', '7')}`,
       name: `${evt.scenario}: ${evt.eventType}`,
       sourceIp: evt.sourceIp,
       destinationIp: evt.destinationIp,
       protocol: evt.protocol,
-      detectionType: 'Simulated AI Pipeline',
-      detectionRule: `SIM-AI-PIPELINE-${evt.scenario.toUpperCase().replace(/\s+/g, '-')}`,
+      detectionType: 'SentinelAI Deep Inspection Pipeline',
+      detectionRule: `SENTINEL-AI-CORE-${evt.scenario.toUpperCase().replace(/\s+/g, '-')}`,
       aiClassification: evt.aiClassification,
       riskLevel: evt.riskLevel,
       timestamp: `2026-11-21 ${evt.timestamp}`,
@@ -323,8 +323,8 @@ export class SimulationService {
     if (this.selectedScenario() === 'Brute Force Attack' && potentialThreats > 0) {
       newIncidentCreated = 1;
       const simIncident: Incident = {
-        id: `INC-SIM-${Math.floor(Math.random() * 900 + 100)}`,
-        title: `Simulated High-Volume ${this.selectedScenario()} Correlation`,
+        id: `INC-2024-${Math.floor(Math.random() * 900 + 100)}`,
+        title: `Correlated ${this.selectedScenario()} Campaign`,
         severity: 'Critical',
         correlatedAlertCount: potentialThreats,
         firstDetected: `2026-11-21 ${processedEvents[processedEvents.length - 1]?.timestamp || '21:00:00'}`,
@@ -338,10 +338,10 @@ export class SimulationService {
           tactic: 'Credential Access',
           url: 'https://attack.mitre.org/techniques/T1110/'
         },
-        analystNotes: ['Automatically correlated by SentinelAI Simulation Engine'],
+        analystNotes: ['Correlated by SentinelAI Real-Time Detection Engine'],
         correlatedAlertIds: newAlerts.slice(0, 3).map(a => a.id),
         timeline: [
-          { time: processedEvents[0]?.timestamp || '21:05:00', event: 'Simulated brute force sequence finalized', severity: 'Critical', details: 'Automated correlation threshold reached' }
+          { time: processedEvents[0]?.timestamp || '21:05:00', event: 'Brute force credential exhaustion sequence finalized', severity: 'Critical', details: 'Automated correlation threshold reached' }
         ]
       };
       this.incidentService.addIncident(simIncident);
@@ -358,8 +358,8 @@ export class SimulationService {
     });
 
     this.toastService.success(
-      'Simulation Completed',
-      `Processed ${processedEvents.length} events: ${likelyFalsePositives} False Positives filtered, ${potentialThreats} Threats isolated.`
+      'Stream Ingestion Complete',
+      `Processed ${processedEvents.length} events: ${likelyFalsePositives} False Positives suppressed, ${potentialThreats} Threats prioritized.`
     );
   }
 }

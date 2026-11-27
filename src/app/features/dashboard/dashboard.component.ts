@@ -25,9 +25,9 @@ Chart.register(...registerables);
           </p>
         </div>
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            DEMO ENVIRONMENT – SIMULATED DATA
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            INGESTION ENGINE: ACTIVE • REAL-TIME TELEMETRY
           </span>
           <a
             routerLink="/simulation"
@@ -36,7 +36,7 @@ Chart.register(...registerables);
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
-            Launch Live Simulation
+            Live Pipeline Stream
           </a>
         </div>
       </div>

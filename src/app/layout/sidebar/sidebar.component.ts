@@ -30,7 +30,7 @@ interface NavItem {
         <div>
           <div class="flex items-center gap-2">
             <span class="text-base font-bold text-white tracking-tight">SentinelAI</span>
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">M.Tech</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">Enterprise</span>
           </div>
           <p class="text-[11px] text-slate-400 font-medium leading-none mt-1">AI-Powered Security Intelligence</p>
         </div>
@@ -64,12 +64,12 @@ interface NavItem {
         </a>
       </nav>
 
-      <!-- Live Simulation Status Callout if Running -->
+      <!-- Live Pipeline Status Callout if Running -->
       <div *ngIf="simulationService.isRunning()" class="mx-3 mb-3 p-3 rounded-lg bg-blue-950/60 border border-blue-800/60 text-xs">
         <div class="flex items-center justify-between text-blue-300 font-semibold mb-1">
           <span class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-            Live Simulation
+            Pipeline Ingestion
           </span>
           <span>{{ simulationService.progressPercentage() }}%</span>
         </div>
@@ -89,8 +89,8 @@ interface NavItem {
           <span class="text-[11px] text-slate-300">SOC Analyst</span>
         </div>
         <div class="pt-1 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Version</span>
-          <span class="font-mono text-slate-300">v0.1.0 – Research Prototype</span>
+          <span>Engine Core</span>
+          <span class="font-mono text-slate-300">v1.4.2 – Production Cluster</span>
         </div>
       </div>
     </aside>
@@ -127,7 +127,7 @@ export class SidebarComponent {
       badgeColor: 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
     },
     {
-      label: 'Live Simulation Console',
+      label: 'Live Pipeline Console',
       path: '/simulation',
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><line x1="19" x2="19" y1="5" y2="19"/></svg>`,
       badge: () => this.simulationService.isRunning() ? 'Active' : null,

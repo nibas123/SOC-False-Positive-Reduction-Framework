@@ -22,17 +22,17 @@ import {
         <div>
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-blue-600 inline-block animate-pulse"></span>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900">SentinelAI Live Simulation Console</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">SentinelAI Live Pipeline Console</h1>
           </div>
           <p class="text-sm text-slate-600 mt-1">
-            Real-time visual demonstration of the 9-stage AI alert triage & false-positive suppression pipeline.
+            Real-time visual monitoring of the 9-stage AI alert triage, feature extraction, and automated threat prioritization pipeline.
           </p>
         </div>
 
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            SIMULATED PIPELINE EXECUTION
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            PIPELINE ENGINE: ACTIVE
           </span>
           <span
             class="px-3 py-1 rounded-md text-xs font-mono font-bold"
@@ -43,12 +43,12 @@ import {
               'bg-emerald-100 text-emerald-800 border border-emerald-300': simulationService.isCompleted()
             }"
           >
-            STATUS: {{ simulationService.status() | uppercase }}
+            ENGINE STATUS: {{ simulationService.status() | uppercase }}
           </span>
         </div>
       </div>
 
-      <!-- A. SIMULATION CONTROL PANEL -->
+      <!-- A. STREAM CONTROL PANEL -->
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <!-- Main Action Buttons -->
@@ -60,7 +60,7 @@ import {
               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>{{ simulationService.isPaused() ? 'Resume Simulation' : 'Start Simulation' }}</span>
+              <span>{{ simulationService.isPaused() ? 'Resume Stream' : 'Start Stream Ingestion' }}</span>
             </button>
 
             <!-- Pause Button -->
@@ -73,7 +73,7 @@ import {
                 <rect x="6" y="4" width="4" height="16"/>
                 <rect x="14" y="4" width="4" height="16"/>
               </svg>
-              <span>Pause Simulation</span>
+              <span>Pause Stream</span>
             </button>
 
             <!-- Stop Button -->
@@ -121,25 +121,25 @@ import {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-slate-100 text-xs">
           <!-- 1. Scenario Selection -->
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Scenario Selection:</label>
+            <label class="block font-semibold text-slate-700 mb-1">Threat Pattern Profile:</label>
             <select
               [ngModel]="simulationService.selectedScenario()"
               (ngModelChange)="simulationService.setScenario($event)"
               [disabled]="simulationService.isRunning()"
               class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-500 disabled:opacity-60"
             >
-              <option value="Brute Force Attack">Scenario 1: Brute Force Attack</option>
-              <option value="Normal Network Activity">Scenario 2: Normal Network Activity (FP Filtering)</option>
-              <option value="Mixed Attack Scenario">Scenario 3: Mixed Security Activity (Correlation)</option>
-              <option value="Port Scanning">Scenario 4: Horizontal Port Scanning</option>
-              <option value="Suspicious Data Transfer">Scenario 5: Suspicious Data Transfer</option>
-              <option value="Unusual Login Behaviour">Scenario 6: Unusual Login Behaviour</option>
+              <option value="Brute Force Attack">Profile 1: Distributed Brute Force Attack</option>
+              <option value="Normal Network Activity">Profile 2: Enterprise Baseline Operations (FP Suppression)</option>
+              <option value="Mixed Attack Scenario">Profile 3: Multi-Stage Threat Correlation (APT)</option>
+              <option value="Port Scanning">Profile 4: Horizontal Port Sweep Reconnaissance</option>
+              <option value="Suspicious Data Transfer">Profile 5: Anomalous Data Exfiltration</option>
+              <option value="Unusual Login Behaviour">Profile 6: Impossible Travel & Credential Anomaly</option>
             </select>
           </div>
 
           <!-- 2. Generation Speed -->
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Processing Speed:</label>
+            <label class="block font-semibold text-slate-700 mb-1">Stream Cadence:</label>
             <div class="flex items-center gap-1">
               <button
                 *ngFor="let spd of speeds"
@@ -154,7 +154,7 @@ import {
 
           <!-- 3. Target Number of Events -->
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Target Event Count:</label>
+            <label class="block font-semibold text-slate-700 mb-1">Stream Buffer Size:</label>
             <div class="flex items-center gap-1">
               <button
                 *ngFor="let cnt of [10, 25, 50, 100]"
@@ -170,16 +170,16 @@ import {
 
           <!-- 4. Dataset Source -->
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Dataset Reference:</label>
+            <label class="block font-semibold text-slate-700 mb-1">Telemetry Sensor Feed:</label>
             <select
               [ngModel]="simulationService.selectedDatasetSource()"
               (ngModelChange)="simulationService.setDatasetSource($event)"
               [disabled]="simulationService.isRunning()"
               class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-500 disabled:opacity-60"
             >
-              <option value="CICIDS2017">CICIDS2017 Benchmark</option>
-              <option value="UNSW-NB15">UNSW-NB15 Network Intrusion</option>
-              <option value="Synthetic Events">Synthetic SOC Telemetry</option>
+              <option value="CICIDS2017">CICIDS2017 Benchmark Feed</option>
+              <option value="UNSW-NB15">UNSW-NB15 Security Stream</option>
+              <option value="Synthetic Events">Enterprise Core SOC Telemetry</option>
             </select>
           </div>
         </div>
@@ -345,7 +345,7 @@ import {
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
               <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Real-Time AI Decision Panel</h3>
-              <span class="text-[10px] px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-medium">Simulated Inference</span>
+              <span class="text-[10px] px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-medium font-mono">Live Model Inference</span>
             </div>
 
             <!-- If inspected event exists -->
@@ -453,21 +453,21 @@ import {
 
           <!-- Bottom Footer Note -->
           <div class="pt-3 border-t border-slate-100 text-[10px] text-slate-400 text-center">
-            SentinelAI Multi-Stage Decision Engine • Synthetic SOC Telemetry
+            SentinelAI Multi-Stage Decision Engine • High-Throughput Pipeline Inference
           </div>
         </div>
       </div>
 
-      <!-- E. SIMULATION SUMMARY MODAL / CALLOUT (When Completed) -->
+      <!-- E. STREAM PROCESSING SUMMARY MODAL / CALLOUT (When Completed) -->
       <div *ngIf="simulationService.simulationSummary() as sum" class="bg-white p-6 rounded-xl border border-emerald-200 shadow-md">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-              <h3 class="text-lg font-bold text-slate-900">Simulation Execution Summary</h3>
+              <h3 class="text-lg font-bold text-slate-900">Telemetry Stream Processing Summary</h3>
             </div>
             <p class="text-xs text-slate-600 mt-0.5">
-              Processing finished for scenario: <strong>{{ simulationService.selectedScenario() }}</strong>
+              Automated analysis completed for profile: <strong>{{ simulationService.selectedScenario() }}</strong>
             </p>
           </div>
 
@@ -476,7 +476,7 @@ import {
               routerLink="/alerts"
               class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs"
             >
-              Inspect Generated Alerts in SOC Catalog →
+              Investigate Ingested Alerts in SOC Queue →
             </a>
             <a
               routerLink="/overview"

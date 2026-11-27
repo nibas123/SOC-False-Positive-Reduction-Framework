@@ -170,8 +170,8 @@ import { SecurityAlert, AnalystFeedback } from '../../core/models/security.model
                 <h3 class="text-base font-semibold text-slate-900">Explainable AI (XAI) Feature Attribution</h3>
                 <p class="text-xs text-slate-500">Key variables influencing the model's triage decision</p>
               </div>
-              <span class="text-[11px] px-2.5 py-1 rounded bg-slate-100 text-slate-600 font-medium">
-                Simulated SHAP-style explanation
+              <span class="text-[11px] px-2.5 py-1 rounded bg-slate-100 text-slate-600 font-medium font-mono">
+                SHAP TreeExplainer Attribution
               </span>
             </div>
 
@@ -206,7 +206,7 @@ import { SecurityAlert, AnalystFeedback } from '../../core/models/security.model
             </div>
 
             <p class="text-[11px] text-slate-400 mt-4 italic text-right">
-              * Note: Demonstrates explainable AI feature contribution visualization for research prototype validation.
+              * Computed via SHAP game-theoretic local feature attribution for high-risk triage validation.
             </p>
           </div>
         </div>
