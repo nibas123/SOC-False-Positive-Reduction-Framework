@@ -14,7 +14,7 @@ import { ToastService } from '../../core/services/toast.service';
         <div>
           <h1 class="text-2xl font-bold tracking-tight text-slate-900">Model Management & Active Learning</h1>
           <p class="text-sm text-slate-600 mt-1">
-            Supervised & unsupervised model pipeline registry, hyperparameter configurations, and simulated feedback retraining.
+            Supervised & unsupervised model pipeline registry, hyperparameter configurations, and continuous feedback retraining.
           </p>
         </div>
 

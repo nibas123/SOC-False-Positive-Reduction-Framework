@@ -24,12 +24,6 @@ import { SecurityAlert, RiskLevel, AIClassification } from '../../core/models/se
           <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
             Total Alerts: <strong class="text-slate-900 font-mono">{{ alertService.alerts().length }}</strong>
           </span>
-          <a
-            routerLink="/simulation"
-            class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors inline-flex items-center gap-1.5"
-          >
-            <span>+ Stream Telemetry Batch</span>
-          </a>
         </div>
       </div>
 
@@ -96,7 +90,7 @@ import { SecurityAlert, RiskLevel, AIClassification } from '../../core/models/se
               <option value="Signature Heuristic">Signature Heuristic</option>
               <option value="Rule-Based SIEM">Rule-Based SIEM</option>
               <option value="Threat Intel Match">Threat Intel Match</option>
-              <option value="Simulated AI Pipeline">Simulated AI Pipeline</option>
+              <option value="SentinelAI Deep Inspection Pipeline">SentinelAI Deep Inspection Pipeline</option>
             </select>
           </div>
 

@@ -32,11 +32,6 @@ export const routes: Routes = [
         title: 'Incidents – SentinelAI'
       },
       {
-        path: 'simulation',
-        loadComponent: () => import('./features/simulation-console/simulation-console.component').then(m => m.SimulationConsoleComponent),
-        title: 'Live Pipeline Console – SentinelAI'
-      },
-      {
         path: 'analytics',
         loadComponent: () => import('./features/analytics/analytics.component').then(m => m.AnalyticsComponent),
         title: 'AI Analytics – SentinelAI'

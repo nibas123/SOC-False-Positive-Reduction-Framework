@@ -69,7 +69,7 @@ export const INITIAL_ALERTS: SecurityAlert[] = [
     shapFactors: [
       { name: 'Known Scanner Whitelist Asset', impact: -0.45, description: 'Source IP registered as authorized vulnerability auditing engine (-45%)' },
       { name: 'Maintenance Schedule Match', impact: -0.32, description: 'Temporal alignment with approved IT Operations scan window (-32%)' },
-      { name: 'Predictable Synthetic Headers', impact: -0.15, description: 'TCP flags conform to Nessus audit banner signatures (-15%)' }
+      { name: 'Verified Scanner Signatures', impact: -0.15, description: 'TCP flags conform to Nessus audit banner signatures (-15%)' }
     ],
     status: 'Dismissed (False Positive)',
     scenarioOrigin: 'Normal Network Activity'

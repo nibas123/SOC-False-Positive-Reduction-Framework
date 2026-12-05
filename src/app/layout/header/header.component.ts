@@ -103,7 +103,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (url.includes('alerts')) this.currentBreadcrumb = 'Security Alerts';
     else if (url.includes('investigation')) this.currentBreadcrumb = 'Alert Investigation';
     else if (url.includes('incidents')) this.currentBreadcrumb = 'Incidents';
-    else if (url.includes('simulation')) this.currentBreadcrumb = 'Live Pipeline Console';
     else if (url.includes('analytics')) this.currentBreadcrumb = 'AI Analytics';
     else if (url.includes('models')) this.currentBreadcrumb = 'Model Management';
     else this.currentBreadcrumb = 'Overview';

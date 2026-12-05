@@ -29,15 +29,6 @@ Chart.register(...registerables);
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             INGESTION ENGINE: ACTIVE • REAL-TIME TELEMETRY
           </span>
-          <a
-            routerLink="/simulation"
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors shadow-sm"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            Live Pipeline Stream
-          </a>
         </div>
       </div>
 

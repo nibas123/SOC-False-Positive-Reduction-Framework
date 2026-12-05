@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
-import { SimulationService } from '../../core/services/simulation.service';
+import { RouterModule } from '@angular/router';
 import { MockAlertService } from '../../core/services/mock-alert.service';
 import { MockIncidentService } from '../../core/services/mock-incident.service';
 
@@ -64,18 +63,6 @@ interface NavItem {
         </a>
       </nav>
 
-      <!-- Live Pipeline Status Callout if Running -->
-      <div *ngIf="simulationService.isRunning()" class="mx-3 mb-3 p-3 rounded-lg bg-blue-950/60 border border-blue-800/60 text-xs">
-        <div class="flex items-center justify-between text-blue-300 font-semibold mb-1">
-          <span class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-            Pipeline Ingestion
-          </span>
-          <span>{{ simulationService.progressPercentage() }}%</span>
-        </div>
-        <p class="text-[11px] text-slate-400 truncate">{{ simulationService.selectedScenario() }}</p>
-      </div>
-
       <!-- Sidebar Footer -->
       <div class="p-4 border-t border-slate-800/80 bg-slate-950/40 space-y-2">
         <div class="flex items-center justify-between text-xs">
@@ -97,7 +84,6 @@ interface NavItem {
   `
 })
 export class SidebarComponent {
-  public simulationService = inject(SimulationService);
   private alertService = inject(MockAlertService);
   private incidentService = inject(MockIncidentService);
 
@@ -125,13 +111,6 @@ export class SidebarComponent {
       icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/></svg>`,
       badge: () => this.incidentService.totalIncidentsCount(),
       badgeColor: 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-    },
-    {
-      label: 'Live Pipeline Console',
-      path: '/simulation',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><line x1="19" x2="19" y1="5" y2="19"/></svg>`,
-      badge: () => this.simulationService.isRunning() ? 'Active' : null,
-      badgeColor: 'bg-blue-500 text-white animate-pulse'
     },
     {
       label: 'AI Analytics',
